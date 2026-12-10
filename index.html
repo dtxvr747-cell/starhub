@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10080b">
+  <title>StarHub — Play beyond</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23e14a5f'/%3E%3Cpath d='M13 39c7-21 31-21 38-1-8 12-29 17-38 1z' fill='none' stroke='white' stroke-width='4'/%3E%3Ccircle cx='32' cy='31' r='5' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="browser-chrome" aria-label="Opera-style browser controls">
+    <div class="tab-strip">
+      <a class="opera-mark" href="#" aria-label="Opera home">O</a>
+      <button class="browser-tab" type="button"><span class="tab-favicon">✦</span> StarHub <span class="tab-close">×</span></button>
+      <button class="new-tab" type="button" aria-label="New tab">+</button>
+      <div class="tab-spacer"></div>
+      <button class="window-action" aria-label="Minimize">−</button>
+      <button class="window-action" aria-label="Maximize">□</button>
+      <button class="window-action close-window" aria-label="Close">×</button>
+    </div>
+    <div class="browser-toolbar">
+      <div class="browser-nav-buttons">
+        <button id="backButton" aria-label="Go back">←</button>
+        <button id="forwardButton" aria-label="Go forward">→</button>
+        <button id="reloadButton" aria-label="Reload">↻</button>
+      </div>
+      <form class="address-bar" id="addressForm">
+        <span class="site-lock" aria-label="Secure site">◆</span>
+        <input id="addressInput" aria-label="Address or search" value="StarHub start page" spellcheck="false">
+        <button type="submit" aria-label="Go to address">↵</button>
+      </form>
+      <div class="toolbar-actions">
+        <button aria-label="Extensions">◇</button>
+        <button aria-label="Downloads">↓</button>
+        <button class="toolbar-profile" aria-label="Opera profile">S</button>
+      </div>
+    </div>
+  </header>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="wordmark" href="#" aria-label="StarHub home">
+        <span class="logo-mark"><span></span></span>
+        <span>star<span class="wordmark-light">hub</span></span>
+      </a>
+
+      <div class="side-label">MENU</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="all">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+          <span>Home</span>
+        </button>
+        <button class="nav-link" data-view="popular">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg>
+          <span>Popular</span>
+        </button>
+        <button class="nav-link" data-view="new">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>
+          <span>Recently added</span>
+        </button>
+        <button class="nav-link" data-view="favorites">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 4.5-8.8 10-8.8 10s-8.8-5.5-8.8-10a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3z"/></svg>
+          <span>Favorites</span>
+        </button>
+      </nav>
+
+      <div class="side-label categories-label">CATEGORIES</div>
+      <nav class="side-nav category-nav" aria-label="Game categories">
+        <button class="nav-link category-link" data-category="Action"><span class="category-dot purple"></span><span>Action</span></button>
+        <button class="nav-link category-link" data-category="Arcade"><span class="category-dot pink"></span><span>Arcade</span></button>
+        <button class="nav-link category-link" data-category="Puzzle"><span class="category-dot blue"></span><span>Puzzle</span></button>
+        <button class="nav-link category-link" data-category="Racing"><span class="category-dot orange"></span><span>Racing</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="cosmic-card">
+          <div class="cosmic-orb">✦</div>
+          <strong>Lost in space?</strong>
+          <span>There's always a new game to discover.</span>
+          <button id="surpriseButton">Surprise me <span>↗</span></button>
+        </div>
+        <div class="sidebar-footer">A little space to play. <span>✦</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Explore</span><span class="crumb-slash">/</span><strong id="currentView">Discover</strong></div>
+        <div class="top-actions">
+          <label class="search" for="gameSearch">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+            <input id="gameSearch" type="search" placeholder="Find your next game..." autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+          <button class="avatar" aria-label="Your profile">S</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="welcome">
+          <p class="eyebrow"><span class="eyebrow-star">✦</span> YOUR NEXT ADVENTURE STARTS HERE</p>
+          <h1>Find your <span>next favorite.</span></h1>
+          <p class="welcome-copy">A universe of games, one click away.</p>
+        </section>
+
+        <section class="featured" aria-label="Featured game">
+          <div class="featured-glow"></div>
+          <div class="featured-copy">
+            <div class="featured-tag"><span></span> GAME OF THE DAY</div>
+            <h2>One more<br>run?</h2>
+            <p>Fast turns, close calls, and that one last try. How far can you go?</p>
+            <a class="play-button" href="https://poki.com/en/g/slope" target="_blank" rel="noreferrer">
+              <span class="play-triangle">▶</span> Play Slope <span class="button-arrow">↗</span>
+            </a>
+            <div class="featured-meta"><span class="meta-stars">★★★★★</span> <b>4.8</b><span class="meta-divider"></span> Endless runner</div>
+          </div>
+          <div class="feature-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="planet"></div>
+            <div class="comet comet-one"></div>
+            <div class="comet comet-two"></div>
+            <div class="feature-grid"></div>
+            <span class="floating-star star-one">✦</span>
+            <span class="floating-star star-two">✧</span>
+            <span class="floating-star star-three">·</span>
+            <span class="feature-n">N</span>
+          </div>
+          <div class="feature-index"><span>01</span> <i></i> 04</div>
+        </section>
+
+        <section class="games-section" aria-label="Game library">
+          <div class="section-heading">
+            <div>
+              <h2 id="gamesTitle">Explore games <span class="heading-spark">✦</span></h2>
+              <p id="gamesSubtitle">Handpicked for your next little break.</p>
+            </div>
+            <button class="view-all" id="viewAll">View all <span>→</span></button>
+          </div>
+          <div class="filter-row" role="group" aria-label="Filter games">
+            <button class="filter-chip selected" data-filter="All">All games</button>
+            <button class="filter-chip" data-filter="Action">Action</button>
+            <button class="filter-chip" data-filter="Arcade">Arcade</button>
+            <button class="filter-chip" data-filter="Puzzle">Puzzle</button>
+            <button class="filter-chip" data-filter="Racing">Racing</button>
+          </div>
+
+          <div class="game-grid" id="gameGrid">
+            <article class="game-card" data-title="slope" data-category="Arcade" data-popular="true" data-new="false" data-url="https://poki.com/en/g/slope">
+              <a class="game-art art-slope" href="https://poki.com/en/g/slope" target="_blank" rel="noreferrer" aria-label="Play Slope">
+                <span class="game-badge">TRENDING</span><span class="art-orb"></span><span class="art-track"></span><span class="art-name">SLOPE</span>
+                <span class="card-play">▶</span>
+              </a>
+              <div class="game-info"><div><h3>Slope</h3><span>Arcade <i>·</i> Endless runner</span></div><button class="favorite" aria-label="Add Slope to favorites">♡</button></div>
+            </article>
+            <article class="game-card" data-title="2048" data-category="Puzzle" data-popular="true" data-new="false" data-url="https://play2048.co/">
+              <a class="game-art art-2048" href="https://play2048.co/" target="_blank" rel="noreferrer" aria-label="Play 2048">
+                <span class="tile-2048 tile-a">2</span><span class="tile-2048 tile-b">4</span><span class="tile-2048 tile-c">8</span><span class="art-label">2048</span>
+                <span class="card-play">▶</span>
+              </a>
+              <div class="game-info"><div><h3>2048</h3><span>Puzzle <i>·</i> Brain teaser</span></div><button class="favorite" aria-label="Add 2048 to favorites">♡</button></div>
+            </article>
+            <article class="game-card" data-title="moto x3m" data-category="Racing" data-popular="true" data-new="true" data-url="https://poki.com/en/g/moto-x3m">
+              <a class="game-art art-moto" href="https://poki.com/en/g/moto-x3m" target="_blank" rel="noreferrer" aria-label="Play Moto X3M">
+                <span class="game-badge badge-new">NEW</span><span class="moto-wheel wheel-a"></span><span class="moto-wheel wheel-b"></span><span class="moto-bike">⚡</span><span class="art-label">MOTO<br>X3M</span>
+                <span class="card-play">▶</span>
+              </a>
+              <div class="game-info"><div><h3>Moto X3M</h3><span>Racing <i>·</i> Stunt ride</span></div><button class="favorite" aria-label="Add Moto X3M to favorites">♡</button></div>
+            </article>
+            <article class="game-card" data-title="chess" data-category="Puzzle" data-popular="false" data-new="false" data-url="https://www.chess.com/play/computer">
+              <a class="game-art art-chess" href="https://www.chess.com/play/computer" target="_blank" rel="noreferrer" aria-label="Play Chess">
+                <span class="chess-piece">♞</span><span class="art-label">CHECK<br>YOURSELF</span>
+                <span class="card-play">▶</span>
+              </a>
+              <div class="game-info"><div><h3>Chess</h3><span>Puzzle <i>·</i> Strategy</span></div><button class="favorite" aria-label="Add Chess to favorites">♡</button></div>
+            </article>
+            <article class="game-card" data-title="agar.io" data-category="Action" data-popular="false" data-new="true" data-url="https://agar.io/">
+              <a class="game-art art-agar" href="https://agar.io/" target="_blank" rel="noreferrer" aria-label="Play Agar.io">
+                <span class="game-badge badge-new">NEW</span><span class="agar-dot dot-a"></span><span class="agar-dot dot-b"></span><span class="agar-dot dot-c"></span><span class="agar-dot dot-d"></span><span class="agar-title">agar.io</span>
+                <span class="card-play">▶</span>
+              </a>
+              <div class="game-info"><div><h3>Agar.io</h3><span>Action <i>·</i> Multiplayer</span></div><button class="favorite" aria-label="Add Agar.io to favorites">♡</button></div>
+            </article>
+            <article class="game-card" data-title="minecraft classic" data-category="Action" data-popular="true" data-new="false" data-url="https://classic.minecraft.net/">
+              <a class="game-art art-minecraft" href="https://classic.minecraft.net/" target="_blank" rel="noreferrer" aria-label="Play Minecraft Classic">
+                <span class="voxel voxel-a"></span><span class="voxel voxel-b"></span><span class="voxel voxel-c"></span><span class="voxel voxel-d"></span><span class="art-label">BUILD<br>ANYTHING</span>
+                <span class="card-play">▶</span>
+              </a>
+              <div class="game-info"><div><h3>Minecraft Classic</h3><span>Action <i>·</i> Sandbox</span></div><button class="favorite" aria-label="Add Minecraft Classic to favorites">♡</button></div>
+            </article>
+          </div>
+          <div class="empty-state" id="emptyState" hidden>No games found. Try another search or category.</div>
+        </section>
+        <footer class="page-footer"><span>STARHUB</span><span>Made for your next break <b>✦</b></span></footer>
+      </div>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
