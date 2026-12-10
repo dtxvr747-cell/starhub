@@ -27,7 +27,7 @@
       </div>
       <form class="address-bar" id="addressForm">
         <span class="site-lock" aria-label="Secure site">◆</span>
-        <input id="addressInput" aria-label="Address or search" value="StarHub start page" spellcheck="false">
+        <input id="addressInput" aria-label="Address or search" value="StarHub — Home" spellcheck="false">
         <button type="submit" aria-label="Go to address">↵</button>
       </form>
       <div class="toolbar-actions">
@@ -95,6 +95,15 @@
           <button class="avatar" aria-label="Your profile">S</button>
         </div>
       </header>
+
+      <section class="browser-view" id="browserView" aria-label="Embedded browser view" hidden>
+        <div class="browser-view-heading">
+          <div><span class="view-live-dot"></span><span id="viewPageTitle">Ready to explore</span></div>
+          <button id="homeButton" type="button">Back to StarHub <span>⌂</span></button>
+        </div>
+        <iframe id="webFrame" title="Website content" sandbox="allow-forms allow-scripts allow-modals allow-pointer-lock" allow="fullscreen; autoplay; gamepad"></iframe>
+        <p class="embed-note">Pages stay inside StarHub when they allow embedding. Some websites block embedded viewing.</p>
+      </section>
 
       <div class="content">
         <section class="welcome">

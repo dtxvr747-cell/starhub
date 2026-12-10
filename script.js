@@ -5,8 +5,34 @@ const filterButtons = [...document.querySelectorAll(".filter-chip")];
 const navButtons = [...document.querySelectorAll(".nav-link")];
 const grid = document.querySelector("#gameGrid");
 const emptyState = document.querySelector("#emptyState");
+const browserView = document.querySelector("#browserView");
+const webFrame = document.querySelector("#webFrame");
 let activeFilter = "All";
 let activeView = "all";
+
+function showInBrowser(url, title) {
+  document.querySelector("#viewPageTitle").textContent = title;
+  document.querySelector(".content").hidden = true;
+  browserView.hidden = false;
+  addressInput.value = url;
+  webFrame.src = url;
+}
+
+function showHome() {
+  webFrame.src = "about:blank";
+  browserView.hidden = true;
+  document.querySelector(".content").hidden = false;
+  addressInput.value = "StarHub — Home";
+  document.querySelector("#viewPageTitle").textContent = "Ready to explore";
+}
+
+function destinationFor(input) {
+  const isHttpUrl = /^https?:\/\/\S+$/i.test(input);
+  const isDomain = /^[\w-]+(\.[\w-]+)+(:\d+)?(\/\S*)?$/i.test(input);
+  if (isHttpUrl) return input;
+  if (isDomain) return `https://${input}`;
+  return `https://html.duckduckgo.com/html/?q=${encodeURIComponent(input)}`;
+}
 
 function updateGames() {
   const query = searchInput.value.trim().toLowerCase();
@@ -100,30 +126,45 @@ document.querySelector("#surpriseButton").addEventListener("click", () => {
   const available = cards.filter((card) => !card.hidden);
   const choices = available.length ? available : cards;
   const chosen = choices[Math.floor(Math.random() * choices.length)];
-  window.open(chosen.dataset.url, "_blank", "noopener,noreferrer");
+  showInBrowser(chosen.dataset.url, `Playing ${chosen.querySelector("h3").textContent}`);
 });
 
 document.querySelector("#addressForm").addEventListener("submit", (event) => {
   event.preventDefault();
   const input = addressInput.value.trim();
   if (!input) return;
-  const hasDomain = /^[\w-]+(\.[\w-]+)+(:\d+)?(\/.*)?$/i.test(input);
-  const destination = /^https?:\/\//i.test(input)
-    ? input
-    : hasDomain
-      ? `https://${input}`
-      : `https://www.google.com/search?q=${encodeURIComponent(input)}`;
-  window.location.assign(destination);
+  const destination = destinationFor(input);
+  const title = destination.includes("duckduckgo.com")
+    ? `Search results: ${input}`
+    : `Viewing ${input}`;
+  showInBrowser(destination, title);
 });
 
-document.querySelector("#backButton").addEventListener("click", () => window.history.back());
-document.querySelector("#forwardButton").addEventListener("click", () => window.history.forward());
-document.querySelector("#reloadButton").addEventListener("click", () => window.location.reload());
-document.querySelector(".new-tab").addEventListener("click", () => window.open("about:blank", "_blank"));
-document.querySelector(".browser-tab").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+document.querySelectorAll(".game-art, .play-button").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    showInBrowser(link.href, `Playing ${link.getAttribute("aria-label")?.replace("Play ", "") || "featured game"}`);
+  });
+});
+
+document.querySelector("#homeButton").addEventListener("click", showHome);
+document.querySelector("#backButton").addEventListener("click", () => {
+  if (browserView.hidden) window.history.back();
+  else webFrame.contentWindow.history.back();
+});
+document.querySelector("#forwardButton").addEventListener("click", () => {
+  if (browserView.hidden) window.history.forward();
+  else webFrame.contentWindow.history.forward();
+});
+document.querySelector("#reloadButton").addEventListener("click", () => {
+  if (browserView.hidden) window.location.reload();
+  else webFrame.src = webFrame.src;
+});
+document.querySelector(".new-tab").addEventListener("click", showHome);
+document.querySelector(".browser-tab").addEventListener("click", showHome);
 document.querySelector(".opera-mark").addEventListener("click", (event) => {
   event.preventDefault();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  showHome();
 });
 
 document.addEventListener("keydown", (event) => {

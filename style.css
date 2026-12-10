@@ -617,6 +617,48 @@ h1, h2, h3, p { margin-top: 0; }
 .browser-tab { border-color: #3a252c; border-bottom-color: #10090c; background: #10090c; }
 .address-bar:focus-within { border-color: #75404a; }
 .toolbar-actions .toolbar-profile { background: #602532; color: #ffe2e4; }
+.browser-view[hidden] { display: none; }
+.browser-view {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 18px 5.3% 22px;
+}
+.browser-view-heading {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #d7d4dc;
+  font-size: 11px;
+}
+.browser-view-heading > div { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.browser-view-heading #viewPageTitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.view-live-dot { width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: #fb6473; box-shadow: 0 0 9px #fb647388; }
+.browser-view-heading button {
+  flex: 0 0 auto;
+  padding: 7px 10px;
+  border: 1px solid rgba(255,104,121,.22);
+  border-radius: 6px;
+  background: rgba(195,41,61,.12);
+  color: #ffafb5;
+  font-size: 10px;
+  cursor: pointer;
+}
+.browser-view-heading button span { margin-left: 5px; }
+#webFrame {
+  width: 100%;
+  height: max(380px, calc(100vh - 208px));
+  display: block;
+  border: 1px solid rgba(255,117,131,.2);
+  border-radius: 9px;
+  background: #fff;
+}
+.embed-note { margin: 9px 2px 0; color: #77717a; font-size: 9px; }
+@media (max-width: 700px) {
+  .browser-view { padding: 13px 16px 18px; }
+  #webFrame { height: max(340px, calc(100vh - 187px)); }
+}
 
 /* Opera-inspired browser frame around the StarHub start page. */
 .browser-chrome {
