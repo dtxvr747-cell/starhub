@@ -7,12 +7,27 @@ const grid = document.querySelector("#gameGrid");
 const emptyState = document.querySelector("#emptyState");
 const browserView = document.querySelector("#browserView");
 const webFrame = document.querySelector("#webFrame");
+const favoritesKey = "starplayground-favorites";
+const previousFavoritesKeys = ["ojhub-favorites", "starhub-favorites"];
 let activeFilter = "All";
 let activeView = "all";
 
+function getFavorites() {
+  const saved = localStorage.getItem(favoritesKey);
+  if (saved !== null) return JSON.parse(saved);
+
+  for (const key of previousFavoritesKeys) {
+    const previous = localStorage.getItem(key);
+    if (previous !== null) {
+      localStorage.setItem(favoritesKey, previous);
+      return JSON.parse(previous);
+    }
+  }
+  return [];
+}
+
 function showInBrowser(url, title) {
   document.querySelector("#viewPageTitle").textContent = title;
-  document.querySelector(".content").hidden = true;
   browserView.hidden = false;
   addressInput.value = url;
   webFrame.src = url;
@@ -21,8 +36,7 @@ function showInBrowser(url, title) {
 function showHome() {
   webFrame.src = "about:blank";
   browserView.hidden = true;
-  document.querySelector(".content").hidden = false;
-  addressInput.value = "StarHub — Home";
+  addressInput.value = "Starplayground — Home";
   document.querySelector("#viewPageTitle").textContent = "Ready to explore";
 }
 
@@ -93,13 +107,13 @@ navButtons.forEach((button) => {
 
 document.querySelectorAll(".favorite").forEach((button) => {
   const gameTitle = button.closest(".game-card").dataset.title;
-  const favorites = JSON.parse(localStorage.getItem("starhub-favorites") || "[]");
+  const favorites = getFavorites();
   if (favorites.includes(gameTitle)) {
     button.classList.add("saved");
     button.textContent = "♥";
   }
   button.addEventListener("click", () => {
-    const updated = new Set(JSON.parse(localStorage.getItem("starhub-favorites") || "[]"));
+    const updated = new Set(getFavorites());
     if (updated.has(gameTitle)) {
       updated.delete(gameTitle);
       button.classList.remove("saved");
@@ -109,7 +123,7 @@ document.querySelectorAll(".favorite").forEach((button) => {
       button.classList.add("saved");
       button.textContent = "♥";
     }
-    localStorage.setItem("starhub-favorites", JSON.stringify([...updated]));
+    localStorage.setItem(favoritesKey, JSON.stringify([...updated]));
     updateGames();
   });
 });
