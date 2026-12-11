@@ -619,9 +619,14 @@ h1, h2, h3, p { margin-top: 0; }
 .toolbar-actions .toolbar-profile { background: #602532; color: #ffe2e4; }
 .browser-view[hidden] { display: none; }
 .browser-view {
-  width: min(1120px, 100%);
-  margin: 0 auto;
-  padding: 18px 5.3% 22px;
+  position: fixed;
+  z-index: 15;
+  inset: 76px 0 0;
+  display: flex;
+  flex-direction: column;
+  padding: 25px max(24px, calc((100vw - 1120px) / 2)) 18px;
+  background: rgba(8, 6, 9, .78);
+  backdrop-filter: blur(5px);
 }
 .browser-view-heading {
   min-height: 38px;
@@ -648,16 +653,103 @@ h1, h2, h3, p { margin-top: 0; }
 .browser-view-heading button span { margin-left: 5px; }
 #webFrame {
   width: 100%;
-  height: max(380px, calc(100vh - 208px));
-  display: block;
+  min-height: 220px;
+  flex: 1;
   border: 1px solid rgba(255,117,131,.2);
   border-radius: 9px;
   background: #fff;
 }
 .embed-note { margin: 9px 2px 0; color: #77717a; font-size: 9px; }
 @media (max-width: 700px) {
-  .browser-view { padding: 13px 16px 18px; }
-  #webFrame { height: max(340px, calc(100vh - 187px)); }
+  .browser-view { inset: 72px 0 0; padding: 15px 14px 12px; }
+}
+
+/* Starfield polish */
+body {
+  background:
+    radial-gradient(ellipse at 78% 27%, rgba(119, 18, 39, .16), transparent 35rem),
+    radial-gradient(ellipse at 46% 88%, rgba(101, 16, 35, .11), transparent 36rem),
+    #10080b;
+}
+body::before {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  inset: 76px 0 0 244px;
+  pointer-events: none;
+  opacity: .68;
+  background-image:
+    radial-gradient(2px 2px at 8% 15%, #ffe1d7 98%, transparent),
+    radial-gradient(2px 2px at 32% 7%, #ff7b88 98%, transparent),
+    radial-gradient(2px 2px at 64% 19%, #ffd1c6 98%, transparent),
+    radial-gradient(2px 2px at 88% 11%, #ff7583 98%, transparent),
+    radial-gradient(2px 2px at 18% 44%, #ff9a9f 98%, transparent),
+    radial-gradient(2px 2px at 54% 37%, #ffe1d7 98%, transparent),
+    radial-gradient(2px 2px at 93% 51%, #ff8591 98%, transparent),
+    radial-gradient(2px 2px at 37% 71%, #ffb1ad 98%, transparent),
+    radial-gradient(2px 2px at 73% 83%, #ffe1d7 98%, transparent),
+    radial-gradient(2px 2px at 12% 91%, #ff7583 98%, transparent);
+  animation: star-drift 24s ease-in-out infinite alternate;
+}
+.app { position: relative; z-index: 1; }
+.logo-mark {
+  position: relative;
+  overflow: visible;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffbdad 0 7%, #ff586b 32%, #9f1831 72%);
+  box-shadow: 0 0 9px #ff667588, 0 0 24px #ed244755, inset 0 0 9px #ffd0c544;
+  transform: none;
+}
+.logo-mark::before { content: none; }
+.logo-mark svg {
+  width: 25px;
+  height: 25px;
+  overflow: visible;
+  fill: #fff0dd;
+  filter: drop-shadow(0 0 4px #fff2df) drop-shadow(0 0 9px #ff455f);
+  animation: star-pulse 3s ease-in-out infinite;
+}
+.logo-mark svg circle { fill: #fff; }
+.wordmark-light { color: #ff8a93; }
+.featured {
+  box-shadow: inset 0 0 55px rgba(255,73,93,.055), 0 13px 45px rgba(20,0,6,.25);
+}
+.featured::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: -90px;
+  right: 12%;
+  width: 310px;
+  height: 310px;
+  border: 1px solid rgba(255,143,153,.08);
+  border-radius: 50%;
+  box-shadow: 0 0 0 22px rgba(255,110,128,.025), 0 0 0 55px rgba(255,110,128,.018);
+  pointer-events: none;
+}
+.planet { animation: planet-glow 5s ease-in-out infinite alternate; }
+.game-art { box-shadow: inset 0 0 0 1px rgba(255,255,255,.015), 0 6px 20px rgba(0,0,0,.18); }
+.game-art:hover { box-shadow: 0 9px 30px rgba(255,55,83,.19); }
+.game-badge { box-shadow: 0 0 14px rgba(255,99,123,.12); }
+.nav-link.active { box-shadow: inset 2px 0 #ff7180, 0 0 18px rgba(224,49,74,.07); }
+
+@keyframes star-pulse {
+  0%, 100% { transform: scale(.94) rotate(-8deg); }
+  50% { transform: scale(1.09) rotate(8deg); }
+}
+@keyframes star-drift {
+  from { opacity: .28; transform: translateY(0); }
+  to { opacity: .53; transform: translateY(-5px); }
+}
+@keyframes planet-glow {
+  from { filter: saturate(.92); }
+  to { filter: saturate(1.18) brightness(1.06); }
+}
+@media (max-width: 700px) {
+  body::before { left: 62px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 }
 
 /* Opera-inspired browser frame around the StarHub start page. */
