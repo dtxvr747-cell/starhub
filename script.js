@@ -7,8 +7,8 @@ const grid = document.querySelector("#gameGrid");
 const emptyState = document.querySelector("#emptyState");
 const browserView = document.querySelector("#browserView");
 const webFrame = document.querySelector("#webFrame");
-const favoritesKey = "starplayground-favorites";
-const previousFavoritesKeys = ["ojhub-favorites", "starhub-favorites"];
+const favoritesKey = "starhub-favorites";
+const previousFavoritesKeys = ["starplayground-favorites", "ojhub-favorites"];
 let activeFilter = "All";
 let activeView = "all";
 
@@ -36,7 +36,7 @@ function showInBrowser(url, title) {
 function showHome() {
   webFrame.src = "about:blank";
   browserView.hidden = true;
-  addressInput.value = "Starplayground — Home";
+  addressInput.value = "StarHub — Home";
   document.querySelector("#viewPageTitle").textContent = "Ready to explore";
 }
 

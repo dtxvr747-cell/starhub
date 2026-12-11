@@ -542,7 +542,7 @@ h1, h2, h3, p { margin-top: 0; }
   .section-heading h2 { font-size: 15px; }
 }
 
-/* Red-spectrum Starplayground theme. */
+/* Red-spectrum StarHub theme. */
 .sidebar { background: #10090c; }
 .wordmark-light, .nav-link.active, .cosmic-card button, .sidebar-footer span,
 .eyebrow, .eyebrow-star, .welcome h1 span, .featured-tag, .featured-tag span,
@@ -752,7 +752,7 @@ body::before {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 }
 
-/* Opera-inspired browser frame around the Starplayground start page. */
+/* Opera-inspired browser frame around the StarHub start page. */
 .browser-chrome {
   position: fixed;
   z-index: 20;
